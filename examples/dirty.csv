@@ -1,0 +1,12 @@
+id,probability,outcome,forecast_at,resolved_at,category,forecaster
+honest-001,0.60,1,2026-12-01T09:00:00Z,2026-12-02T09:00:00Z,sport,aralie
+honest-002,0.40,0,2026-12-01T09:00:00Z,2026-12-02T09:00:00Z,sport,aralie
+leaked-001,0.99,1,2026-12-03T10:00:00Z,2026-12-02T09:00:00Z,sport,cheater
+honest-001,0.60,1,2026-12-01T09:00:00Z,2026-12-02T09:00:00Z,sport,aralie
+conflict-001,0.30,0,2026-12-01T09:00:00Z,2026-12-02T09:00:00Z,weather,aralie
+conflict-001,0.95,0,2026-12-01T09:00:00Z,2026-12-02T09:00:00Z,weather,aralie
+percent-001,73%,1,2026-12-01T09:00:00Z,2026-12-02T09:00:00Z,weather,aralie
+naive-001,0.50,1,2026-12-01T09:00:00,2026-12-02T09:00:00Z,weather,aralie
+impossible-001,1.40,1,2026-12-01T09:00:00Z,2026-12-02T09:00:00Z,weather,aralie
+no-resolution-time,0.70,1,2026-12-01T09:00:00Z,,weather,aralie
+pending-001,0.63,,2026-12-18T12:00:00Z,,sport,aralie
