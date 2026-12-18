@@ -1,0 +1,8 @@
+id,probability,outcome,forecast_at,resolved_at,category,forecaster
+match-001,0.72,1,2026-12-01T09:00:00+07:00,2026-12-02T21:00:00+07:00,sport,aralie
+match-002,0.35,0,2026-12-01T09:05:00+07:00,2026-12-02T21:00:00+07:00,sport,aralie
+rain-001,0.80,1,2026-12-03T06:00:00Z,2026-12-04T06:00:00Z,weather,aralie
+rain-002,0.20,0,2026-12-03T06:00:00Z,2026-12-04T06:00:00Z,weather,aralie
+election-001,0.55,1,2026-11-20T12:00:00Z,2026-11-25T12:00:00Z,politics,aralie
+election-002,0.45,0,2026-11-20T12:00:00Z,2026-11-25T12:00:00Z,politics,aralie
+pending-001,0.63,,2026-12-18T12:00:00Z,,sport,aralie
