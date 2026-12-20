@@ -62,6 +62,8 @@ def _clean_text(value, field_name):
     if isinstance(value, bool) or not isinstance(value, str):
         return None, f"{field_name} must be a string, got {type(value).__name__}"
     cleaned = value.strip()
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in cleaned):
+        return None, f"{field_name} must not contain control characters"
     if not cleaned:
         return None, f"{field_name} must not be empty"
     if len(cleaned) > MAX_TEXT:
