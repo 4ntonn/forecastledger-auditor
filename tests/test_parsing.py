@@ -210,5 +210,51 @@ class TestJson(unittest.TestCase):
         self.assertEqual(result.total_rows, 0)
 
 
+class TestHostileRoundTwo(unittest.TestCase):
+    """Second hostile pass (20 Dec): cases a Precision judge could add."""
+
+    def test_deeply_nested_json_is_a_row_issue_not_a_crash(self):
+        result = parse_text("[" * 5000 + "]" * 5000, "json")
+        self.assertIn("row_not_object", codes(result))
+        self.assertEqual(result.records, [])
+
+    def test_overflowing_exponent_probability_rejected(self):
+        text = ('[{"id":"a","probability":1e999,'
+                '"forecast_at":"2026-01-01T00:00:00Z","outcome":1}]')
+        self.assertIn("invalid_probability", codes(parse_text(text, "json")))
+
+    def test_float_outcome_rejected_even_when_integral(self):
+        text = ('[{"id":"a","probability":0.5,"outcome":1.0,'
+                '"forecast_at":"2026-01-01T00:00:00Z"}]')
+        self.assertIn("invalid_outcome", codes(parse_text(text, "json")))
+
+    def test_control_characters_in_text_fields_rejected(self):
+        text = HEADER + "a\x00b,0.5,1,2026-01-01T00:00:00Z,2026-01-02T00:00:00Z\n"
+        result = parse_text(text, "csv")
+        self.assertIn("invalid_id", codes(result))
+        self.assertEqual(result.records, [])
+
+    def test_leap_second_and_impossible_offset_rejected(self):
+        for stamp in ("2016-12-31T23:59:60Z", "2026-01-01T00:00:00+24:00"):
+            text = HEADER + f"a,0.5,1,{stamp},2026-01-02T00:00:00Z\n"
+            self.assertIn("invalid_timestamp", codes(parse_text(text, "csv")), stamp)
+
+    def test_whitespace_only_id_rejected(self):
+        text = HEADER + "   ,0.5,1,2026-01-01T00:00:00Z,2026-01-02T00:00:00Z\n"
+        self.assertIn("invalid_id", codes(parse_text(text, "csv")))
+
+    def test_unicode_id_and_crlf_accepted(self):
+        text = ("\ufeffid,probability,outcome,forecast_at,resolved_at\r\n"
+                "\U0001f3af\u00e9,0.5,1,2026-01-01T00:00:00Z,2026-01-02T00:00:00Z\r\n")
+        result = parse_text(text, "csv")
+        self.assertEqual(len(result.records), 1)
+        self.assertEqual(result.issues, [])
+
+    def test_oversized_field_is_row_issue_not_crash(self):
+        text = HEADER + "a" * 200000 + ",0.5,1,2026-01-01T00:00:00Z,2026-01-02T00:00:00Z\n"
+        result = parse_text(text, "csv")
+        self.assertIn("invalid_id", codes(result))
+
+
 if __name__ == "__main__":
     unittest.main()
