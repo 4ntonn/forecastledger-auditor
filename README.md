@@ -36,7 +36,7 @@ https://4ntonn.github.io/forecastledger-auditor/
 python3 -m unittest discover -s tests -v
 ```
 
-64 tests: hand-computed score values, hostile-input parsing, CLI exit
+72 tests: hand-computed score values, hostile-input parsing, CLI exit
 codes, seeded fuzzing (random bytes and random rows must never produce
 a traceback), shuffle-invariance, and the invariant that adding a
 leaked forecast can never change the clean score.
